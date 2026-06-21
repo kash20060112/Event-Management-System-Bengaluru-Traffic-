@@ -1,0 +1,90 @@
+export const BANGALORE_LOCATIONS = [
+  // Central / CBD
+  { value: "MG Road, CBD", label: "MG Road" },
+  { value: "Brigade Road, CBD", label: "Brigade Road" },
+  { value: "Residency Road, CBD", label: "Residency Road" },
+  { value: "Richmond Road, CBD", label: "Richmond Road" },
+  { value: "Lavelle Road, CBD", label: "Lavelle Road" },
+  { value: "Cubbon Park, CBD", label: "Cubbon Park" },
+  { value: "Vidhana Soudha, CBD", label: "Vidhana Soudha" },
+  { value: "Shivajinagar, CBD", label: "Shivajinagar" },
+  { value: "Cunningham Road, CBD", label: "Cunningham Road" },
+  { value: "Kasturba Road, CBD", label: "Kasturba Road" },
+
+  // North Bengaluru
+  { value: "Hebbal Flyover, Bellary Road", label: "Hebbal Flyover" },
+  { value: "Hebbal Junction, Bellary Road", label: "Hebbal Junction" },
+  { value: "Nagawara, Bellary Road", label: "Nagawara" },
+  { value: "Yelahanka, Bellary Road", label: "Yelahanka" },
+  { value: "Thanisandra Road, North Bengaluru", label: "Thanisandra Road" },
+  { value: "HBR Layout, North Bengaluru", label: "HBR Layout" },
+  { value: "Kalyan Nagar, North Bengaluru", label: "Kalyan Nagar" },
+  { value: "RT Nagar, North Bengaluru", label: "RT Nagar" },
+  { value: "Sanjay Nagar, North Bengaluru", label: "Sanjay Nagar" },
+  { value: "MS Ramaiah, Bellary Road", label: "MS Ramaiah" },
+  { value: "Ganganagar, North Bengaluru", label: "Ganganagar" },
+  { value: "Devanahalli, Bellary Road", label: "Devanahalli" },
+
+  // South Bengaluru
+  { value: "Silk Board Junction, Hosur Road", label: "Silk Board Junction" },
+  { value: "BTM Layout, Hosur Road", label: "BTM Layout" },
+  { value: "JP Nagar, Bannerghata Road", label: "JP Nagar" },
+  { value: "Jayanagar 4th Block, Bannerghata Road", label: "Jayanagar 4th Block" },
+  { value: "Banashankari, Bannerghata Road", label: "Banashankari" },
+  { value: "Basavanagudi, South Bengaluru", label: "Basavanagudi" },
+  { value: "Lalbagh Road, South Bengaluru", label: "Lalbagh Road" },
+  { value: "Mysore Road Junction, Mysore Road", label: "Mysore Road Junction" },
+  { value: "Kengeri, Mysore Road", label: "Kengeri" },
+  { value: "Uttarahalli, Mysore Road", label: "Uttarahalli" },
+  { value: "Puttenhalli, South Bengaluru", label: "Puttenhalli" },
+  { value: "Madiwala, Hosur Road", label: "Madiwala" },
+
+  // East Bengaluru
+  { value: "Koramangala 5th Block, Hosur Road", label: "Koramangala 5th Block" },
+  { value: "Koramangala 6th Block, Hosur Road", label: "Koramangala 6th Block" },
+  { value: "Indiranagar 100ft Road, Old Madras Road", label: "Indiranagar 100ft Road" },
+  { value: "Indiranagar, Old Madras Road", label: "Indiranagar" },
+  { value: "HAL Airport Road, Old Airport Road", label: "HAL Airport Road" },
+  { value: "Domlur, Old Airport Road", label: "Domlur" },
+  { value: "Old Madras Road Junction, Old Madras Road", label: "Old Madras Road Junction" },
+  { value: "KR Puram, Old Madras Road", label: "KR Puram" },
+  { value: "Marathahalli, Varthur Road", label: "Marathahalli" },
+  { value: "Marathahalli Bridge, Varthur Road", label: "Marathahalli Bridge" },
+  { value: "Whitefield Main Road, Whitefield", label: "Whitefield Main Road" },
+  { value: "ITPL Whitefield, Whitefield", label: "ITPL Whitefield" },
+  { value: "Kadugodi, Whitefield", label: "Kadugodi" },
+  { value: "Bellandur, ORR East", label: "Bellandur" },
+  { value: "Kadubeesanahalli, ORR East", label: "Kadubeesanahalli" },
+  { value: "Sarjapur Road Junction, ORR East", label: "Sarjapur Road Junction" },
+  { value: "HSR Layout, ORR East", label: "HSR Layout" },
+
+  // West Bengaluru
+  { value: "Rajajinagar, Tumkur Road", label: "Rajajinagar" },
+  { value: "Yeshwanthpur, Tumkur Road", label: "Yeshwanthpur" },
+  { value: "Tumkur Road Junction, Tumkur Road", label: "Tumkur Road Junction" },
+  { value: "Magadi Road Junction, Magadi Road", label: "Magadi Road Junction" },
+  { value: "Chord Road, West of Chord Road", label: "Chord Road" },
+  { value: "Vijayanagar, West of Chord Road", label: "Vijayanagar" },
+  { value: "Majestic / KSR Station, CBD", label: "Majestic / KSR Station" },
+  { value: "Dasarahalli, Tumkur Road", label: "Dasarahalli" },
+  { value: "Peenya Industrial Area, Tumkur Road", label: "Peenya Industrial Area" },
+  { value: "Jalahalli Cross, Tumkur Road", label: "Jalahalli Cross" },
+
+  // ORR / Outer Ring Road
+  { value: "ORR Tin Factory, Old Madras Road", label: "ORR Tin Factory" },
+  { value: "ORR Hebbal, ORR North", label: "ORR Hebbal" },
+  { value: "ORR Gottigere, Bannerghata Road", label: "ORR Gottigere" },
+  { value: "ORR Electronic City, Hosur Road", label: "ORR Electronic City" },
+  { value: "Electronic City Phase 1, Hosur Road", label: "Electronic City Phase 1" },
+  { value: "Electronic City Phase 2, Hosur Road", label: "Electronic City Phase 2" },
+
+  // Stadiums / Event Venues
+  { value: "Chinnaswamy Stadium, CBD", label: "Chinnaswamy Stadium" },
+  { value: "Kanteerava Stadium, CBD", label: "Kanteerava Stadium" },
+  { value: "Palace Grounds, Bellary Road", label: "Palace Grounds" },
+  { value: "Freedom Park, CBD", label: "Freedom Park" },
+  { value: "Sree Kanteerava Indoor Stadium, CBD", label: "Sree Kanteerava Indoor Stadium" },
+  { value: "NICE Road Interchange, Mysore Road", label: "NICE Road Interchange" },
+] as const;
+
+export type BangaloreLocation = typeof BANGALORE_LOCATIONS[number]["value"];

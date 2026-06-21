@@ -1,0 +1,521 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Event-Driven Congestion Management System API for Bengaluru traffic
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: incidents
+    description: Unplanned incident management
+  - name: events
+    description: Planned event management
+  - name: meta
+    description: Lookup data (corridors, causes)
+  - name: dashboard
+    description: Dashboard and analytics
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /incidents:
+    get:
+      operationId: listIncidents
+      tags: [incidents]
+      summary: Get all incidents (unplanned and planned)
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [unplanned, planned, all]
+        - name: severity
+          in: query
+          schema:
+            type: string
+            enum: [High, Medium, Low]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, resolved]
+        - name: corridor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: List of incidents
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IncidentList"
+
+  /incidents/report:
+    post:
+      operationId: reportIncident
+      tags: [incidents]
+      summary: Report a new unplanned incident
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UnplannedIncidentInput"
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IncidentResponse"
+
+  /incidents/{id}/resolve:
+    patch:
+      operationId: resolveIncident
+      tags: [incidents]
+      summary: Mark an incident as resolved
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Updated incident
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /incidents/{id}:
+    delete:
+      operationId: deleteIncident
+      tags: [incidents]
+      summary: Delete an incident record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /events/planned:
+    post:
+      operationId: registerPlannedEvent
+      tags: [events]
+      summary: Register a planned event and get impact prediction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlannedEventInput"
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlannedEventResponse"
+
+  /geocode:
+    post:
+      operationId: geocodeLocation
+      tags: [meta]
+      summary: Convert a location name to coordinates
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeocodeInput"
+      responses:
+        "200":
+          description: Coordinates
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeocodeResult"
+
+  /corridors:
+    get:
+      operationId: listCorridors
+      tags: [meta]
+      summary: Get list of available corridors
+      responses:
+        "200":
+          description: Corridor list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CorridorList"
+
+  /causes:
+    get:
+      operationId: listCauses
+      tags: [meta]
+      summary: Get event cause options for unplanned incidents
+      responses:
+        "200":
+          description: Cause list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CauseList"
+
+  /planned-causes:
+    get:
+      operationId: listPlannedCauses
+      tags: [meta]
+      summary: Get event cause options for planned events
+      responses:
+        "200":
+          description: Cause list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CauseList"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard summary statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    SuccessResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+
+    UnplannedIncidentInput:
+      type: object
+      required: [event_cause, location]
+      properties:
+        event_cause:
+          type: string
+        corridor:
+          type: string
+        location:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        requires_road_closure:
+          type: boolean
+        description:
+          type: string
+
+    PlannedEventInput:
+      type: object
+      required: [event_name, event_cause, location, date, start_time, end_time]
+      properties:
+        event_name:
+          type: string
+        event_cause:
+          type: string
+        location:
+          type: string
+        corridor:
+          type: string
+        date:
+          type: string
+        start_time:
+          type: string
+        end_time:
+          type: string
+        requires_road_closure:
+          type: boolean
+        expected_crowd:
+          type: integer
+        description:
+          type: string
+
+    GeocodeInput:
+      type: object
+      required: [location]
+      properties:
+        location:
+          type: string
+
+    GeocodeResult:
+      type: object
+      required: [success, latitude, longitude]
+      properties:
+        success:
+          type: boolean
+        latitude:
+          type: number
+        longitude:
+          type: number
+
+    Prediction:
+      type: object
+      properties:
+        event_id:
+          type: string
+        event_type:
+          type: string
+        timestamp:
+          type: string
+        event_cause:
+          type: string
+        location:
+          type: string
+        corridor:
+          type: string
+        predicted_duration_minutes:
+          type: integer
+        predicted_duration_text:
+          type: string
+        severity:
+          type: string
+        severity_score:
+          type: number
+        requires_road_closure:
+          type: boolean
+        confidence:
+          type: string
+        similar_events_found:
+          type: integer
+        common_causes:
+          type: array
+          items:
+            type: string
+        recommendations:
+          type: array
+          items:
+            type: string
+        peak_impact_time:
+          type: string
+        affected_areas:
+          type: array
+          items:
+            type: string
+        preparation_timeline:
+          type: array
+          items:
+            type: string
+        event_name:
+          type: ["string", "null"]
+        date:
+          type: ["string", "null"]
+        start_time:
+          type: ["string", "null"]
+        end_time:
+          type: ["string", "null"]
+
+    Incident:
+      type: object
+      required: [id, event_type, event_cause, location, status, reported_at, prediction]
+      properties:
+        id:
+          type: string
+        event_type:
+          type: string
+        event_cause:
+          type: string
+        location:
+          type: string
+        corridor:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        requires_road_closure:
+          type: boolean
+        description:
+          type: string
+        status:
+          type: string
+        reported_at:
+          type: string
+        prediction:
+          $ref: "#/components/schemas/Prediction"
+        event_name:
+          type: ["string", "null"]
+        date:
+          type: ["string", "null"]
+        start_time:
+          type: ["string", "null"]
+        end_time:
+          type: ["string", "null"]
+
+    IncidentList:
+      type: object
+      required: [incidents, total]
+      properties:
+        incidents:
+          type: array
+          items:
+            $ref: "#/components/schemas/Incident"
+        total:
+          type: integer
+        unplanned_count:
+          type: integer
+        planned_count:
+          type: integer
+
+    IncidentResponse:
+      type: object
+      required: [success, incident]
+      properties:
+        success:
+          type: boolean
+        incident:
+          $ref: "#/components/schemas/Incident"
+        message:
+          type: string
+
+    PlannedEventResponse:
+      type: object
+      required: [success, incident]
+      properties:
+        success:
+          type: boolean
+        incident:
+          $ref: "#/components/schemas/Incident"
+        message:
+          type: string
+
+    Corridor:
+      type: object
+      required: [value, label]
+      properties:
+        value:
+          type: string
+        label:
+          type: string
+
+    CorridorList:
+      type: object
+      required: [corridors]
+      properties:
+        corridors:
+          type: array
+          items:
+            $ref: "#/components/schemas/Corridor"
+
+    Cause:
+      type: object
+      required: [value, label]
+      properties:
+        value:
+          type: string
+        label:
+          type: string
+
+    CauseList:
+      type: object
+      required: [causes]
+      properties:
+        causes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Cause"
+
+    SeverityBreakdown:
+      type: object
+      required: [high, medium, low]
+      properties:
+        high:
+          type: integer
+        medium:
+          type: integer
+        low:
+          type: integer
+
+    CorridorStat:
+      type: object
+      required: [corridor, count]
+      properties:
+        corridor:
+          type: string
+        count:
+          type: integer
+
+    CauseStat:
+      type: object
+      required: [cause, count]
+      properties:
+        cause:
+          type: string
+        count:
+          type: integer
+
+    DashboardStats:
+      type: object
+      required: [total_incidents, active_incidents, resolved_incidents, planned_count, unplanned_count, high_severity, severity_breakdown, top_corridors, top_causes, avg_duration_minutes]
+      properties:
+        total_incidents:
+          type: integer
+        active_incidents:
+          type: integer
+        resolved_incidents:
+          type: integer
+        planned_count:
+          type: integer
+        unplanned_count:
+          type: integer
+        high_severity:
+          type: integer
+        severity_breakdown:
+          $ref: "#/components/schemas/SeverityBreakdown"
+        top_corridors:
+          type: array
+          items:
+            $ref: "#/components/schemas/CorridorStat"
+        top_causes:
+          type: array
+          items:
+            $ref: "#/components/schemas/CauseStat"
+        avg_duration_minutes:
+          type: number
